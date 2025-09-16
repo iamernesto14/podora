@@ -93,9 +93,9 @@
         </div>
 
         <!-- Sign In Button -->
-        <button type="submit" class="signin-btn" [disabled]="loginForm.invalid || isLoading">
-          <span *ngIf="!isLoading">Sign in</span>
-          <span *ngIf="isLoading" class="loading-spinner"></span>
+        <button type="submit" class="signin-btn" [disabled]="loginForm.invalid || (isLoading$ | async)">
+          <span *ngIf="!(isLoading$ | async)">Sign in</span>
+          <span *ngIf="(isLoading$ | async)" class="loading-spinner"></span>
         </button>
       </form>
 

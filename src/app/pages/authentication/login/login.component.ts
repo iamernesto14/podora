@@ -1,6 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Store } from '@ngrx/store';
+import { Observable } from 'rxjs';
+import { AuthState } from '../../../models/aut-state.model';
+import { selectError, selectLoading } from '../../../store/auth/auth.selectors';
+import { login } from '../../../store/auth/auth.actions';
 
 @Component({
   selector: 'app-login',
@@ -10,29 +15,30 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 })
 export class LoginComponent {
   loginForm: FormGroup;
-  isLoading = false;
   showPassword = false;
   rememberMe = false;
+  isLoading$: Observable<boolean>;
+  error$: Observable<string | null>;
 
-  constructor(private fb: FormBuilder) {
+  constructor(private fb: FormBuilder, private store: Store<AuthState>) {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]]
+      password: ['', [Validators.required, Validators.minLength(8)]]
     });
+
+    this.isLoading$ = this.store.select(selectLoading);
+    this.error$ = this.store.select(selectError);
   }
 
   onSubmit() {
     if (this.loginForm.valid) {
-      this.isLoading = true;
-      console.log('Login:', this.loginForm.value, 'Remember me:', this.rememberMe);
-      // Simulate API call
-      setTimeout(() => {
-        this.isLoading = false;
-        // Handle login submission here
-      }, 1000);
+      const { email, password } = this.loginForm.value;
+
+      this.store.dispatch(login({ email, password }));
     } else {
       this.markFormGroupTouched();
     }
+
   }
 
   continueWithGoogle() {
