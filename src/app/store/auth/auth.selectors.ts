@@ -13,7 +13,7 @@ export const selectUser = createSelector(
 )
 
 // select the auth token
-export const selectToken = createSelector(
+export const selectAuthToken = createSelector(
     selectAuthState,
     (state: AuthState) => state.token
 )
