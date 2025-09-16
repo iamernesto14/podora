@@ -1,0 +1,31 @@
+.toast-container {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 1000;
+}
+
+.toast {
+  padding: 1rem 1.5rem;
+  border-radius: 0.5rem;
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: opacity 0.3s ease-in-out;
+
+  &.success {
+    background: #16a34a; // green-600
+  }
+
+  &.error {
+    background: #dc2626; // red-600
+  }
+
+  &.info {
+    background: #2563eb; // blue-600
+  }
+}

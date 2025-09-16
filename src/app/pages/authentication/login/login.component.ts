@@ -1,17 +1,22 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
-import { AuthState } from '../../../models/aut-state.model';
 import { selectError, selectLoading } from '../../../store/auth/auth.selectors';
 import { login } from '../../../store/auth/auth.actions';
+import { AppState } from '../../../store/app.state';
 
 @Component({
   selector: 'app-login',
   imports: [ReactiveFormsModule, CommonModule],
   templateUrl: './login.component.html',
-  styleUrls: ['./login.component.scss']
+  styleUrls: ['./login.component.scss'],
 })
 export class LoginComponent {
   loginForm: FormGroup;
@@ -20,10 +25,10 @@ export class LoginComponent {
   isLoading$: Observable<boolean>;
   error$: Observable<string | null>;
 
-  constructor(private fb: FormBuilder, private store: Store<AuthState>) {
+  constructor(private fb: FormBuilder, private store: Store<AppState>) {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(8)]]
+      password: ['', [Validators.required, Validators.minLength(8)]],
     });
 
     this.isLoading$ = this.store.select(selectLoading);
@@ -38,7 +43,6 @@ export class LoginComponent {
     } else {
       this.markFormGroupTouched();
     }
-
   }
 
   continueWithGoogle() {
@@ -55,16 +59,16 @@ export class LoginComponent {
   }
 
   private markFormGroupTouched() {
-    Object.keys(this.loginForm.controls).forEach(key => {
+    Object.keys(this.loginForm.controls).forEach((key) => {
       this.loginForm.get(key)?.markAsTouched();
     });
   }
 
-  get email() { 
-    return this.loginForm.get('email'); 
+  get email() {
+    return this.loginForm.get('email');
   }
 
-  get password() { 
-    return this.loginForm.get('password'); 
+  get password() {
+    return this.loginForm.get('password');
   }
 }
