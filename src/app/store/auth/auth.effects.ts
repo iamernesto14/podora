@@ -10,12 +10,12 @@ import { Router } from '@angular/router';
 export class AuthEffects {
   private actions$ = inject(Actions);
   private authService = inject(AuthService);
-    private router = inject(Router);
+  private router = inject(Router);
 
   // 🔹 Effect for login
   login$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(AuthActions.login),
+      ofType(AuthActions.login), 
       exhaustMap(({ email, password }) =>
         this.authService.login(email, password).pipe(
           map((response) =>
@@ -27,7 +27,7 @@ export class AuthEffects {
           catchError((error) =>
             of(
               AuthActions.loginFailure({
-                error: error.message || 'Login failed',
+                error: error?.error?.message || error.message || 'Login failed',
               })
             )
           )
@@ -36,17 +36,19 @@ export class AuthEffects {
     )
   );
 
+  // 🔹 Handle login success side-effects
   loginSuccess$ = createEffect(
     () =>
       this.actions$.pipe(
         ofType(AuthActions.loginSuccess),
         tap(({ token }) => {
-          // persist token
+          // persist token securely (localStorage for now)
           localStorage.setItem('auth_token', token);
-          // redirect
+
+          // redirect user to dashboard
           this.router.navigate(['/admin/dashboard']);
         })
       ),
-    { dispatch: false }
+    { dispatch: false } 
   );
 }
