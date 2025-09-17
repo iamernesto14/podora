@@ -18,4 +18,8 @@ export class AuthService {
       password,
     });
   }
+
+  logout(): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}/logout`, {});
+  }
 }
