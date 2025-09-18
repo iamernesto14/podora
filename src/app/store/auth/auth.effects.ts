@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
 import { catchError, exhaustMap, map, tap } from 'rxjs/operators';
-import { AuthService } from '../../core/services/auth.service';
+import { AuthService } from '../../core/services/auth/auth.service';
 import * as AuthActions from './auth.actions';
 import { Router } from '@angular/router';
 
@@ -15,7 +15,7 @@ export class AuthEffects {
   // 🔹 Effect for login
   login$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(AuthActions.login), 
+      ofType(AuthActions.login),
       exhaustMap(({ email, password }) =>
         this.authService.login(email, password).pipe(
           map((response) =>
@@ -49,6 +49,6 @@ export class AuthEffects {
           this.router.navigate(['/admin/dashboard']);
         })
       ),
-    { dispatch: false } 
+    { dispatch: false }
   );
 }

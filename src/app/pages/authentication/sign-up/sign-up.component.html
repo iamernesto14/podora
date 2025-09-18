@@ -4,21 +4,38 @@
     <div class="hero-content">
       <div class="sparkle-icon">✨</div>
       <h1 class="hero-title">
-        Start turning your<br>
+        Start turning your<br />
         ideas into reality.
       </h1>
       <p class="hero-description">
-        Create a free account and get full access to all features for 30 days.<br>
+        Create a free account and get full access to all features for 30
+        days.<br />
         No credit card needed. Trusted by over 4,000 professionals.
       </p>
-      
+
       <!-- Reviews Section -->
       <div class="reviews-section">
         <div class="user-avatars">
-          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=32&h=32&fit=crop&crop=face" alt="User 1" class="avatar">
-          <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=32&h=32&fit=crop&crop=face" alt="User 2" class="avatar">
-          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=32&h=32&fit=crop&crop=face" alt="User 3" class="avatar">
-          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=32&h=32&fit=crop&crop=face" alt="User 4" class="avatar">
+          <img
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=32&h=32&fit=crop&crop=face"
+            alt="User 1"
+            class="avatar"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=32&h=32&fit=crop&crop=face"
+            alt="User 2"
+            class="avatar"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=32&h=32&fit=crop&crop=face"
+            alt="User 3"
+            class="avatar"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=32&h=32&fit=crop&crop=face"
+            alt="User 4"
+            class="avatar"
+          />
         </div>
         <div class="rating">
           <span class="stars">⭐⭐⭐⭐⭐</span>
@@ -27,7 +44,7 @@
         <p class="review-count">from 200+ reviews</p>
       </div>
     </div>
-    
+
     <!-- Background silhouette -->
     <div class="silhouette"></div>
   </div>
@@ -36,12 +53,14 @@
   <div class="form-section">
     <div class="form-container">
       <div class="form-header">
-        <!-- <div class="logo-dot"></div> -->
         <h2 class="form-title">Sign up</h2>
-        
       </div>
 
-      <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="signup-form">
+      <form
+        [formGroup]="signupForm"
+        (ngSubmit)="onSubmit()"
+        class="signup-form"
+      >
         <!-- Name Field -->
         <div class="form-group">
           <label for="name">Name*</label>
@@ -51,10 +70,13 @@
             formControlName="name"
             placeholder="Enter your name"
             class="form-input"
-            [class.error]="name?.invalid && name?.touched">
+            [class.error]="name?.invalid && name?.touched"
+          />
           <div class="error-message" *ngIf="name?.invalid && name?.touched">
             <span *ngIf="name?.errors?.['required']">Name is required</span>
-            <span *ngIf="name?.errors?.['minlength']">Name must be at least 2 characters</span>
+            <span *ngIf="name?.errors?.['minlength']"
+              >Name must be at least 2 characters</span
+            >
           </div>
         </div>
 
@@ -67,10 +89,16 @@
             formControlName="email"
             placeholder="Enter your email"
             class="form-input"
-            [class.error]="email?.invalid && email?.touched">
+            [class.error]="email?.invalid && email?.touched"
+          />
           <div class="error-message" *ngIf="email?.invalid && email?.touched">
             <span *ngIf="email?.errors?.['required']">Email is required</span>
-            <span *ngIf="email?.errors?.['email']">Please enter a valid email</span>
+            <span *ngIf="email?.errors?.['email']"
+              >Please enter a valid email</span
+            >
+            <span *ngIf="email?.errors?.['serverError']">
+              {{ email?.errors?.['serverError'] }}
+            </span>
           </div>
         </div>
 
@@ -79,30 +107,67 @@
           <label for="password">Password*</label>
           <div class="password-input-wrapper">
             <input
-              [type]="showPassword ? 'text' : 'password'"
+              [type]="showPassword() ? 'text' : 'password'"
               id="password"
               formControlName="password"
               placeholder="Create a password"
               class="form-input"
-              [class.error]="password?.invalid && password?.touched">
+              [class.error]="password?.invalid && password?.touched"
+            />
             <button
               type="button"
               class="password-toggle"
-              (click)="togglePasswordVisibility()">
-              <svg *ngIf="!showPassword" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                <circle cx="12" cy="12" r="3"/>
+              (click)="togglePasswordVisibility()"
+            >
+              <!-- eye icons -->
+              <svg
+                *ngIf="!showPassword()"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
               </svg>
-              <svg *ngIf="showPassword" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
-                <line x1="1" y1="1" x2="23" y2="23"/>
+              <svg
+                *ngIf="showPassword()"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"
+                />
+                <line x1="1" y1="1" x2="23" y2="23" />
               </svg>
             </button>
           </div>
-          <p class="password-hint">Must be at least 8 characters.</p>
-          <div class="error-message" *ngIf="password?.invalid && password?.touched">
-            <span *ngIf="password?.errors?.['required']">Password is required</span>
-            <span *ngIf="password?.errors?.['minlength']">Password must be at least 8 characters</span>
+
+          <!-- Password Errors -->
+          <div
+            class="error-message"
+            *ngIf="password?.invalid && password?.touched"
+          >
+            <span *ngIf="password?.errors?.['required']">
+              Password is required
+            </span>
+            <span *ngIf="password?.errors?.['minLength']">
+              Password must be at least 8 characters
+            </span>
+            <span *ngIf="password?.errors?.['noUpperCase']">
+              Must contain at least one uppercase letter
+            </span>
+            <span *ngIf="password?.errors?.['noLowerCase']">
+              Must contain at least one lowercase letter
+            </span>
+            <span *ngIf="password?.errors?.['noNumber']">
+              Must contain at least one number
+            </span>
+            <span *ngIf="password?.errors?.['noSpecialChar']">
+              Must contain at least one special character
+            </span>
           </div>
         </div>
 
@@ -111,41 +176,98 @@
           <label for="confirmPassword">Confirm Password*</label>
           <div class="password-input-wrapper">
             <input
-            type="password"
-            id="confirmPassword"
-            formControlName="confirmPassword"
-            placeholder="Confirm your password"
-            class="form-input"
-            [class.error]="confirmPassword?.invalid && confirmPassword?.touched">
+              [type]="showConfirmPassword() ? 'text' : 'password'"
+              id="confirmPassword"
+              formControlName="confirmPassword"
+              placeholder="Confirm your password"
+              class="form-input"
+              [class.error]="
+                confirmPassword?.invalid && confirmPassword?.touched
+              "
+            />
             <button
               type="button"
               class="password-toggle"
-              (click)="togglePasswordVisibility()">
-              <svg *ngIf="!showPassword" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                <circle cx="12" cy="12" r="3"/>
+              (click)="toggleConfirmPasswordVisibility()"
+            >
+              <!-- eye icons -->
+              <svg
+                *ngIf="!showConfirmPassword()"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
               </svg>
-              <svg *ngIf="showPassword" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
-                <line x1="1" y1="1" x2="23" y2="23"/>
+              <svg
+                *ngIf="showConfirmPassword()"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"
+                />
+                <line x1="1" y1="1" x2="23" y2="23" />
               </svg>
             </button>
           </div>
-          <div class="error-message" *ngIf="confirmPassword?.invalid && confirmPassword?.touched">
-            <span *ngIf="confirmPassword?.errors?.['required']">Confirm password is required</span>
-            <span *ngIf="confirmPassword?.errors?.['minlength']">Confirm password must be at least 8 characters</span>
-            <span *ngIf="confirmPassword?.errors?.['passwordMismatch']">Passwords do not match</span>
+
+          <!-- Confirm Password Errors -->
+          <div
+            class="error-message"
+            *ngIf="confirmPassword?.touched || confirmPassword?.dirty"
+          >
+            <span *ngIf="confirmPassword?.errors?.['required']">
+              Confirm password is required
+            </span>
+            <span *ngIf="signupForm.errors?.['passwordMismatch']">
+              Passwords do not match
+            </span>
+            <span *ngIf="confirmPassword?.errors?.['serverError']">
+              {{ confirmPassword?.errors?.['serverError'] }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Role Field -->
+        <div class="form-group">
+          <label for="role">Role*</label>
+          <select
+            id="role"
+            formControlName="role"
+            class="form-input"
+            [class.error]="role?.invalid && role?.touched"
+          >
+            <option *ngFor="let role of roles" [value]="role">
+              {{ role | titlecase }}
+            </option>
+          </select>
+          <div class="error-message" *ngIf="role?.invalid && role?.touched">
+            <span *ngIf="role?.errors?.['required']">Role is required</span>
           </div>
         </div>
 
         <!-- Submit Button -->
-        <button type="submit" class="submit-btn" [disabled]="signupForm.invalid">
-          Create account
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="signupForm.invalid || isLoading()"
+        >
+          <span *ngIf="!isLoading()">Create account</span>
+          <span *ngIf="isLoading()" class="loading-bar">Creating...</span>
         </button>
 
         <!-- Google Sign Up -->
         <button type="button" class="google-btn" (click)="signUpWithGoogle()">
-          <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" class="google-icon">
+          <img
+            src="https://developers.google.com/identity/images/g-logo.png"
+            alt="Google"
+            class="google-icon"
+          />
           Sign up with Google
         </button>
 
