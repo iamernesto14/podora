@@ -16,3 +16,29 @@ export interface LoginResponse {
     token: string;
   };
 }
+
+export interface RegisterRequest {
+  name: string;
+  email: string;
+  password: string;
+  password_confirmation: string;
+  role: string;
+}
+
+export interface RegisterResponse {
+  message: string;
+  user: {
+    id: number;
+    name: string;
+    email: string;
+    role: string;
+  };
+}
+
+export interface RegisterError {
+  message: string;
+  errors: {
+    [key: string]: string[];
+  };
+}
+

@@ -184,6 +184,7 @@ $background-light: #f9fafb;
       font-size: 1rem;
       @include transition;
       box-sizing: border-box;
+      background-color: $white;
 
       &:focus {
         outline: none;
@@ -200,21 +201,15 @@ $background-light: #f9fafb;
       }
     }
 
-    // .password-input-wrapper {
-    //   position: relative;
-
-    //   .password-toggle {
-    //     position: absolute;
-    //     right: 0.75rem;
-    //     top: 50%;
-    //     transform: translateY(-50%);
-    //     background: none;
-    //     border: none;
-    //     cursor: pointer;
-    //     font-size: 1rem;
-    //     padding: 0;
-    //   }
-    // }
+    // Role dropdown styles
+    select.form-input {
+      appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg fill='%236b7280' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      background-size: 1rem;
+      cursor: pointer;
+    }
 
     .password-input-wrapper {
       position: relative;
@@ -254,6 +249,8 @@ $background-light: #f9fafb;
       color: $error-color;
       font-size: 0.875rem;
       margin-top: 0.375rem;
+      display: flex;
+      flex-direction: column;
     }
   }
 
@@ -278,6 +275,25 @@ $background-light: #f9fafb;
       opacity: 0.6;
       cursor: not-allowed;
     }
+
+    .loading-bar {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+  animation: loading 1.2s infinite linear;
+  border-radius: 2px;
+  margin-bottom: 1rem;
+}
+
+@keyframes loading {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
   }
 
   .google-btn {
@@ -325,9 +341,9 @@ $background-light: #f9fafb;
 
 // Responsive Design
 @media (max-width: 768px) {
-    .hero-section {
+  .hero-section {
     display: none;
-    }
+  }
 
   .signup-container {
     flex-direction: column;
@@ -346,3 +362,4 @@ $background-light: #f9fafb;
     padding: 1rem;
   }
 }
+
