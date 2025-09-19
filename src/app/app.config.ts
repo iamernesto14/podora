@@ -4,7 +4,7 @@ import {
   isDevMode,
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
-
+import { metaReducers } from './store/meta-reducers/localstorage.metareducer';
 import { routes } from './app.routes';
 import { provideStore } from '@ngrx/store';
 import { provideEffects } from '@ngrx/effects';
@@ -19,11 +19,15 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
     provideHttpClient(),
-    provideStore({
-      auth: authReducer,
-      toast: toastReducer
-    }),
+    provideStore(
+      {
+        auth: authReducer,
+        toast: toastReducer,
+      },
+      { metaReducers }
+    ),
     provideEffects([AuthEffects]),
     provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }),
+    
   ],
 };

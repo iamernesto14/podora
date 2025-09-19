@@ -47,6 +47,10 @@ export const routes: Routes = [
   // Admin routes
   {
     path: 'admin',
+    loadComponent: () =>
+      import('./pages/admin/admin-layout/admin-layout.component').then(
+        (m) => m.AdminLayoutComponent
+      ),
     canActivate: [authGuard],
     children: [
       {

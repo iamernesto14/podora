@@ -7,6 +7,7 @@ export interface AuthState {
   token: string | null;
   isLoading: boolean;
   error: string | null;
+  message?: string | null;
 }
 
 
@@ -43,6 +44,28 @@ export const authReducer = createReducer(
     error,
   })),
 
+  on(AuthActions.restoreAuth, (state, { user, token }) => ({
+    ...state,
+    user,
+    token,
+    isLoading: false,
+    error: null,
+  })),
+
   //  Handle logout action
-  on(AuthActions.logout, () => initialState)
+  on(AuthActions.logout, (state) => ({
+    ...state,
+    isLoading: true,
+    error: null,
+    message: null,
+  })),
+  on(AuthActions.logoutSuccess, () => ({
+    ...initialState,
+    message: 'Successfully logged out', // clear everything, but keep success msg
+  })),
+  on(AuthActions.logoutFailure, (state, { error }) => ({
+    ...initialState,
+    isLoading: false,
+    error, 
+  }))
 );
