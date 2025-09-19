@@ -1,1 +1,133 @@
-<p>admin-dashboard works!</p>
+<div class="dashboard">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <h1>Dashboard</h1>
+    <div class="header-actions">
+      <button class="upload-btn">Upload</button>
+      <div class="user-profile">
+        <div class="user-avatar">UR</div>
+        <span class="user-name">Ushama Rashid</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stats-card" *ngFor="let card of statsCards">
+      <div class="stats-icon" [style.background-color]="card.color + '20'">
+        <span>{{ card.icon }}</span>
+      </div>
+      <div class="stats-content">
+        <h3>{{ card.title }}</h3>
+        <div class="stats-value">{{ card.value }}</div>
+        <div class="stats-change" [class.positive]="card.changeType === 'positive'">
+          {{ card.change }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="charts-section">
+    <!-- Audience Stats Chart -->
+    <div class="chart-card audience-chart">
+      <div class="chart-header">
+        <h3>Audience Stats</h3>
+        <div class="chart-value">45,178 <span class="change">20.4% ↗</span></div>
+        <select class="time-filter">
+          <option>Last 1 Week</option>
+          <option>Last 1 Month</option>
+          <option>Last 3 Months</option>
+        </select>
+      </div>
+      <div class="bar-chart">
+        <div class="chart-bars">
+          <div 
+            class="bar" 
+            *ngFor="let data of audienceChartData" 
+            [style.height.%]="(data.value / getMaxValue(audienceChartData)) * 100">
+            <div class="bar-fill"></div>
+            <span class="bar-label">{{ data.day }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity Statistics -->
+    <div class="chart-card activity-chart">
+      <div class="chart-header">
+        <h3>Your Activity Statistics</h3>
+        <select class="time-filter">
+          <option>Last 1 Week</option>
+          <option>Last 1 Month</option>
+          <option>Last 3 Months</option>
+        </select>
+      </div>
+      <div class="activity-bars">
+        <div 
+          class="activity-bar" 
+          *ngFor="let data of activityData; let i = index"
+          [style.height.%]="(data.value / getMaxValue(activityData)) * 100"
+          [style.background-color]="getActivityColor(i)">
+          <span class="activity-label">{{ data.month }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Section -->
+  <div class="bottom-section">
+    <!-- Top Performing Podcasts -->
+    <div class="chart-card podcasts-chart">
+      <div class="chart-header">
+        <h3>Top Performing Podcasts</h3>
+        <select class="time-filter">
+          <option>Last 1 Week</option>
+          <option>Last 1 Month</option>
+          <option>Last 3 Months</option>
+        </select>
+      </div>
+      <div class="podcast-bars">
+        <div 
+          class="podcast-bar" 
+          *ngFor="let podcast of podcastData"
+          [style.height.%]="(podcast.value / getMaxValue(podcastData)) * 100"
+          [style.background-color]="podcast.color">
+          <span class="podcast-label">{{ podcast.category }}</span>
+        </div>
+      </div>
+     
+    </div>
+
+    <!-- Trending Episodes -->
+    <div class="chart-card trending-episodes">
+      <div class="chart-header">
+        <h3>Trending Episodes</h3>
+        <select class="time-filter">
+          <option>Last 1 Week</option>
+          <option>Last 1 Month</option>
+          <option>Last 3 Months</option>
+        </select>
+      </div>
+      <div class="episodes-table">
+        <div class="table-header">
+          <span>Episode</span>
+          <span>Artist</span>
+          <span>Aired Date</span>
+          <span>Duration</span>
+          <span>Plays</span>
+        </div>
+        <div class="table-row" *ngFor="let episode of trendingEpisodes">
+          <div class="episode-info">
+            <div class="episode-avatar">{{ episode.avatar }}</div>
+            <span class="episode-title">{{ episode.title }}</span>
+          </div>
+          <span class="artist">{{ episode.artist }}</span>
+          <span class="date">{{ episode.date }}</span>
+          <span class="duration">{{ episode.duration }}</span>
+          <span class="plays">{{ episode.plays }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

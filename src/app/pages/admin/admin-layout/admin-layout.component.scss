@@ -1,0 +1,18 @@
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f9fafb; // light background for main area
+
+  app-admin-side-bar {
+    width: 240px; // fixed sidebar width
+    background: #fff;
+    border-right: 1px solid #e5e7eb;
+    flex-shrink: 0; // prevents sidebar from shrinking
+  }
+
+  .main-content {
+    flex: 1; // take the rest of the space
+    padding: 1.5rem;
+    overflow-y: auto; // scroll if content is large
+  }
+}
