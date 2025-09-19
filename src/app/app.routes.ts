@@ -77,7 +77,7 @@ export const routes: Routes = [
           ),
       },
       {
-        path: 'confession',
+        path: 'confessions',
 
         loadComponent: () =>
           import(

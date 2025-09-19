@@ -1,1 +1,67 @@
-<p>admin-team works!</p>
+<div class="teams-container">
+  <!-- Header -->
+  <div class="teams-header">
+    <h2>Teams</h2>
+    <div class="actions">
+      <button class="btn import">Import</button>
+      <button class="btn primary">+ New Member</button>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button [class.active]="activeTab === 'all'" (click)="activeTab='all'">All</button>
+    <button [class.active]="activeTab === 'active'" (click)="activeTab='active'">Active</button>
+    <button [class.active]="activeTab === 'inactive'" (click)="activeTab='inactive'">Inactive</button>
+  </div>
+
+  <!-- Search + Filter -->
+  <div class="tools">
+    <input type="text" placeholder="Search..." class="search-box" />
+    <button class="btn filter">Filter</button>
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Member Name</th>
+          <th>Contact Details</th>
+          <th>Status</th>
+          <th>Assigned Treatment</th>
+          <th>Shift Hours</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let member of teamMembers">
+          <td>
+            <strong>{{ member.name }}</strong>
+            <div class="role">{{ member.role }}</div>
+          </td>
+          <td>
+            <div>{{ member.phone }}</div>
+            <div class="email">{{ member.email }}</div>
+          </td>
+          <td>
+            <span class="badge" [ngClass]="member.status.toLowerCase()">{{ member.status }}</span>
+          </td>
+          <td>{{ member.treatment }}</td>
+          <td>{{ member.shift }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination">
+    <span>Showing 1–20 of 134 entries</span>
+    <div class="pages">
+      <button class="page">1</button>
+      <button class="page">2</button>
+      <button class="page">3</button>
+      <button class="page">…</button>
+      <button class="page">12</button>
+    </div>
+  </div>
+</div>

@@ -34,9 +34,9 @@ export class AdminSideBarComponent {
 
   menuItems = [
     { icon: LayoutDashboard, label: 'Dashboard', route: '/admin/dashboard' },
-    { icon: Compass, label: 'Discover', route: '/admin/playlist' },
-    { icon: TrendingUp, label: 'Trending', route: '/admin/playlist' },
-    { icon: ChartNoAxesColumnIncreasing, label: 'Analytics', route: '/team' },
+    { icon: Compass, label: 'Playlist', route: '/admin/playlist' },
+    { icon: TrendingUp, label: 'Confessions', route: '/admin/confessions' },
+    { icon: ChartNoAxesColumnIncreasing, label: 'Teams', route: '/admin/team' },
   ];
 
   libraryItems = [
