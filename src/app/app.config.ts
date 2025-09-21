@@ -13,6 +13,8 @@ import { authReducer } from './store/auth/auth.reducer';
 import { AuthEffects } from './store/auth/auth.effects';
 import { provideHttpClient } from '@angular/common/http';
 import { toastReducer } from './store/toast/toast.reducer';
+import { teamMembersReducer } from './store/team-members/team-members.reducer';
+import { TeamMembersEffects } from './store/team-members/team-members.effects';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -23,10 +25,11 @@ export const appConfig: ApplicationConfig = {
       {
         auth: authReducer,
         toast: toastReducer,
+        teamMembers: teamMembersReducer,
       },
       { metaReducers }
     ),
-    provideEffects([AuthEffects]),
+    provideEffects([AuthEffects, TeamMembersEffects]),
     provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }),
     
   ],

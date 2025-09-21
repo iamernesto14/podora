@@ -1,52 +1,78 @@
+import { Component, signal, OnInit, inject } from '@angular/core';
+import { Store } from '@ngrx/store';
+import { AppState } from '../../../store/app.state';
+import { TeamMembersActions } from '../../../store/team-members/team-members.actions';
+import {
+  selectAllTeamMembers,
+  selectTeamMembersError,
+  selectTeamMembersLoading,
+  selectTeamMembersMeta,
+} from '../../../store/team-members/team-member.selector';
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
-
-interface TeamMember {
-  name: string;
-  role: string;
-  phone: string;
-  email: string;
-  status: 'Available' | 'Unavailable' | 'Off Duty';
-  treatment: string;
-  shift: string;
-}
+import { map } from 'rxjs';
+import {
+  CloudUpload,
+  EllipsisVertical,
+  Facebook,
+  Github,
+  Instagram,
+  Linkedin,
+  LucideAngularModule,
+  Plus,
+  Search,
+  Twitter,
+  Youtube,
+} from 'lucide-angular';
 
 @Component({
   selector: 'app-admin-team',
-  imports: [CommonModule],
+  standalone: true,
+  imports: [CommonModule, LucideAngularModule],
   templateUrl: './admin-team.component.html',
   styleUrl: './admin-team.component.scss',
 })
-export class AdminTeamComponent {
-  activeTab: 'all' | 'active' | 'inactive' = 'all';
+export class AdminTeamComponent implements OnInit {
+  private store = inject(Store<AppState>);
 
-  teamMembers: TeamMember[] = [
-    {
-      name: 'Dr. John Doe',
-      role: 'Lead Cardiologist',
-      phone: '(303) 555-0105',
-      email: 'tonya.hill@example.com',
-      status: 'Available',
-      treatment: 'Cardiovascular Surgery',
-      shift: '8:00 AM - 4:00 PM',
-    },
-    {
-      name: 'Nurse Mike Clark',
-      role: 'Nurse',
-      phone: '(201) 555-0124',
-      email: 'sara.cruz@example.com',
-      status: 'Unavailable',
-      treatment: 'Surgical Procedure',
-      shift: 'Off',
-    },
-    {
-      name: 'Floyd Miles',
-      role: 'Dermatology',
-      phone: '(677) 555-0104',
-      email: 'felicia.reid@example.com',
-      status: 'Off Duty',
-      treatment: 'Chemotherapy',
-      shift: 'Off',
-    },
-  ];
+  // state
+  activeTab = signal<'all' | 'active' | 'inactive'>('all');
+  meta$ = this.store.select(selectTeamMembersMeta);
+  teamMembers$ = this.store.select(selectAllTeamMembers);
+  loading$ = this.store.select(selectTeamMembersLoading);
+  error$ = this.store.select(selectTeamMembersError);
+
+  // pagination
+  pages$ = this.meta$.pipe(
+    map((meta) =>
+      meta ? Array.from({ length: meta.last_page }, (_, i) => i + 1) : []
+    )
+  );
+
+  // ellipsis for actions column
+  readonly icon = EllipsisVertical;
+  readonly plus = Plus;
+  readonly upload = CloudUpload;
+  readonly search = Search;
+
+  // icon mapper for social platforms
+  platformIcons: Record<string, any> = {
+    Instagram: Instagram,
+    Facebook: Facebook,
+    X: Twitter,
+    Github: Github,
+    LinkedIn: Linkedin,
+    YouTube: Youtube, // capitalized because your API sends "YouTube"
+  };
+
+  ngOnInit(): void {
+    this.store.dispatch(TeamMembersActions.loadTeamMembers({ page: 1 }));
+  }
+
+  changePage(page: number) {
+    this.store.dispatch(TeamMembersActions.loadTeamMembers({ page }));
+  }
+
+  getIconForPlatform(platform: string) {
+    return this.platformIcons[platform] || null;
+  }
 }
