@@ -2,7 +2,7 @@
   background: #fff;
   border-radius: 12px;
   padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   font-family: 'Inter', sans-serif;
   color: #333;
 
@@ -92,16 +92,49 @@
         color: #555;
         padding: 0.75rem;
         border-bottom: 1px solid #eee;
+
+        /* keep checkboxes aligned in header */
+        &:first-child {
+          width: 40px;
+          text-align: center;
+        }
+
+        &:last-child {
+          width: 50px;
+          text-align: right;
+        }
       }
 
       td {
         padding: 0.75rem;
         border-bottom: 1px solid #f3f3f3;
-        vertical-align: top;
+        vertical-align: middle;
 
-        .role {
-          font-size: 0.75rem;
-          color: #888;
+        /* keep checkboxes aligned in rows */
+        &:first-child {
+          text-align: center;
+        }
+
+        &:last-child {
+          text-align: right;
+        }
+
+        .member-info {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+
+          .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+          }
+
+          .role {
+            font-size: 0.75rem;
+            color: #888;
+          }
         }
 
         .email {
@@ -129,6 +162,20 @@
             color: #374151;
           }
         }
+
+        .actions-menu {
+          text-align: right;
+
+          lucide-icon {
+            cursor: pointer;
+            color: #666;
+            transition: color 0.2s ease;
+
+            &:hover {
+              color: #2563eb;
+            }
+          }
+        }
       }
     }
   }
@@ -150,10 +197,20 @@
         border-radius: 6px;
         cursor: pointer;
 
+        &.active {
+          background: #2563eb;
+          color: #fff;
+        }
+
         &:hover {
           background: #f3f3f3;
         }
       }
     }
   }
+}
+
+
+.icon {
+  color: rgb(36, 34, 34);
 }

@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { LucideAngularModule } from 'lucide-angular';
 import { Store } from '@ngrx/store';
 import * as AuthActions from '../../../store/auth/auth.actions'; // adjust path
 
@@ -19,6 +18,7 @@ import {
   User,
   Settings,
   Power,
+  LucideAngularModule,
   
 } from 'lucide-angular';
 
