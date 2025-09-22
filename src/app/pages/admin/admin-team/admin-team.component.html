@@ -3,22 +3,38 @@
   <div class="teams-header">
     <h2>Teams</h2>
     <div class="actions">
-      <button class="btn import"><lucide-icon [img]="upload" [size]="18"></lucide-icon> Import</button>
+      <button class="btn import">
+        <lucide-icon [img]="upload" [size]="18"></lucide-icon> Import
+      </button>
       <button class="btn primary">
-        <lucide-icon [img]="plus" [size]="18"></lucide-icon> New Member</button>
+        <lucide-icon [img]="plus" [size]="18"></lucide-icon> New Member
+      </button>
     </div>
   </div>
 
-  <!-- Tabs -->
-  <div class="tabs">
-    <button [class.active]="activeTab() === 'all'" (click)="activeTab.set('all')">All</button>
-    <button [class.active]="activeTab() === 'active'" (click)="activeTab.set('active')">Active</button>
-    <button [class.active]="activeTab() === 'inactive'" (click)="activeTab.set('inactive')">Inactive</button>
-  </div>
-
-  <!-- Search + Filter -->
+  <!-- Search + Actions -->
   <div class="tools">
-    <span><lucide-icon [img]="search" [size]="18"></lucide-icon><input type="text" placeholder="Search..." class="search-box" /></span>
+    <span>
+      <lucide-icon [img]="search" [size]="18"></lucide-icon>
+      <input
+        type="text"
+        placeholder="Search..."
+        class="search-box"
+        [value]="searchTerm()"
+        (input)="searchTerm.set($any($event.target).value)"
+      />
+    </span>
+
+    <!-- Delete button only visible when something selected -->
+    <button
+      *ngIf="selectedIds().size > 0"
+      class="btn danger"
+      (click)="deleteSelected()"
+    >
+      <lucide-icon [img]="trash" [size]="18"></lucide-icon>
+      Delete ({{ selectedIds().size }})
+    </button>
+
     <button class="btn filter">Filter</button>
   </div>
 
@@ -27,28 +43,47 @@
   <div *ngIf="error$ | async as error" class="error">Error: {{ error }}</div>
 
   <!-- Table -->
-  <div class="table-wrapper" *ngIf="(teamMembers$ | async) as teamMembers">
+  <div class="table-wrapper" *ngIf="filteredMembers() as teamMembers">
     <table>
       <thead>
         <tr>
-          <th><input type="checkbox" /></th>
+          <th>
+            <input
+              type="checkbox"
+              [checked]="selectedIds().size === teamMembers.length"
+              (change)="toggleSelectAll(teamMembers)"
+            />
+          </th>
           <th>Member Name</th>
           <th>Role</th>
           <th>Joined</th>
           <th>Last Updated</th>
           <th>Socials</th>
-          <th></th> <!-- Actions -->
+          <th></th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let member of teamMembers">
-          <!-- Checkbox -->
-          <td><input type="checkbox" /></td>
+        <tr
+          *ngFor="let member of teamMembers"
+          (click)="toggleSelect(member.id)"
+          [class.selected]="isSelected(member.id)"
+        >
+          <td>
+            <input
+              type="checkbox"
+              [checked]="isSelected(member.id)"
+              (click)="$event.stopPropagation()"
+              (change)="toggleSelect(member.id)"
+            />
+          </td>
 
-          <!-- Image + Name + Role -->
           <td>
             <div class="member-info">
-              <img [src]="member.profile_image" alt="{{ member.name }}" class="avatar" />
+              <img
+                [src]="member.profile_image"
+                alt="{{ member.name }}"
+                class="avatar"
+              />
               <div>
                 <strong>{{ member.name }}</strong>
                 <div class="role">{{ member.role }}</div>
@@ -57,27 +92,27 @@
           </td>
 
           <td>{{ member.role }}</td>
-          <td>{{ member['created-at'] | date:'mediumDate' }}</td>
-          <td>{{ member['updated-at'] | date:'mediumDate' }}</td>
+          <td>{{ member["created-at"] | date : "mediumDate" }}</td>
+          <td>{{ member["updated-at"] | date : "mediumDate" }}</td>
 
-        <td class="socials-cell">
-    <ng-container *ngFor="let link of member.social_media_links">
-      <a
-        [href]="link.url"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="social-icon"
-      >
-        <lucide-icon class="icon"
-          *ngIf="getIconForPlatform(link.platform) as icon"
-          [img]="icon"
-          [size]="22"
-        ></lucide-icon>
-      </a>
-    </ng-container>
-  </td>
+          <td class="socials-cell">
+            <ng-container *ngFor="let link of member.social_media_links">
+              <a
+                [href]="link.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon"
+              >
+                <lucide-icon
+                  class="icon"
+                  *ngIf="getIconForPlatform(link.platform) as icon"
+                  [img]="icon"
+                  [size]="22"
+                ></lucide-icon>
+              </a>
+            </ng-container>
+          </td>
 
-          <!-- Ellipsis actions -->
           <td class="actions-menu">
             <lucide-icon [img]="icon" [size]="18"></lucide-icon>
           </td>
@@ -89,13 +124,13 @@
   <!-- Pagination -->
   <div class="pagination" *ngIf="meta$ | async as meta">
     <span>
-      Page {{ meta.page }} of {{ meta.last_page }}
-      ({{ meta.total }} total members)
+      Page {{ meta.page }} of {{ meta.last_page }} ({{ meta.total }} total
+      members)
     </span>
     <div class="pages">
       <button
         class="page"
-        *ngFor="let p of (pages$ | async)"
+        *ngFor="let p of pages$ | async"
         (click)="changePage(p)"
         [class.active]="meta.page === p"
       >

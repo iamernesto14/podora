@@ -2,17 +2,17 @@
 import { createActionGroup, props } from '@ngrx/store';
 import { TeamMembersResponse } from '../../models/team-member.model';
 
-
 export const TeamMembersActions = createActionGroup({
   source: 'Team Members',
   events: {
-    // Trigger loading
+    // ================== Load ==================
     'Load Team Members': props<{ page: number }>(),
-
-    // Success
     'Load Team Members Success': props<{ response: TeamMembersResponse }>(),
-
-    // Failure
     'Load Team Members Failure': props<{ error: string }>(),
+
+    // ================== Delete ==================
+    'Delete Team Member': props<{ id: number }>(),
+    'Delete Team Member Success': props<{ id: number; message: string }>(),
+    'Delete Team Member Failure': props<{ error: string }>(),
   },
 });
