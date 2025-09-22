@@ -12,6 +12,13 @@ export class TeamMembersService {
   private readonly baseUrl = `${environment.apiUrl}/team-members`;
 
   /**
+   * Delete a team member by ID
+   * Also removes their associated social media links
+   * @param id number - team member ID
+   * @returns Observable<{ status: string; message: string }>
+   */
+
+  /**
    * Fetch team members with pagination
    * If the API doesn’t support `?page` param, always return base URL for page=1.
    * @param page number - defaults to 1
@@ -26,5 +33,12 @@ export class TeamMembersService {
     // Otherwise → call with ?page=n
     const params = new HttpParams().set('page', page.toString());
     return this.http.get<TeamMembersResponse>(this.baseUrl, { params });
+  }
+
+  deleteTeamMember(
+    id: number
+  ): Observable<{ status: string; message: string }> {
+    const url = `${this.baseUrl}/${id}`;
+    return this.http.delete<{ status: string; message: string }>(url);
   }
 }

@@ -20,7 +20,7 @@ export const initialState: TeamMembersState = {
 export const teamMembersReducer = createReducer(
   initialState,
 
-  // Load → set loading to true
+  // ================== Load ==================
   on(
     TeamMembersActions.loadTeamMembers,
     (state): TeamMembersState => ({
@@ -30,7 +30,6 @@ export const teamMembersReducer = createReducer(
     })
   ),
 
-  // Success → update data + meta
   on(
     TeamMembersActions.loadTeamMembersSuccess,
     (state, { response }): TeamMembersState => ({
@@ -42,9 +41,37 @@ export const teamMembersReducer = createReducer(
     })
   ),
 
-  // Failure → set error message
   on(
     TeamMembersActions.loadTeamMembersFailure,
+    (state, { error }): TeamMembersState => ({
+      ...state,
+      loading: false,
+      error,
+    })
+  ),
+
+  // ================== Delete ==================
+  on(
+    TeamMembersActions.deleteTeamMember,
+    (state): TeamMembersState => ({
+      ...state,
+      loading: true,
+      error: null,
+    })
+  ),
+
+  on(
+    TeamMembersActions.deleteTeamMemberSuccess,
+    (state, { id }): TeamMembersState => ({
+      ...state,
+      data: state.data.filter((member) => member.id !== id),
+      loading: false,
+      error: null,
+    })
+  ),
+
+  on(
+    TeamMembersActions.deleteTeamMemberFailure,
     (state, { error }): TeamMembersState => ({
       ...state,
       loading: false,
