@@ -1,216 +1,520 @@
+// Main container
 .teams-container {
-  background: #fff;
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  font-family: 'Inter', sans-serif;
-  color: #333;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  position: relative;
+  // background: linear-gradient(135deg, #f5e6f0 0%, #fce8f3 25%, #ffffff 60%, #f0f4f8 100%);
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: #202124;
+}
 
-  .teams-header {
+// Header section
+.teams-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e8eaed;
+
+  h2 {
+    font-size: 22px;
+    font-weight: 400;
+    margin: 0;
+    color: #202124;
+  }
+
+  .actions {
     display: flex;
-    justify-content: space-between;
+    gap: 12px;
+  }
+}
+
+// Buttons
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #ffffff;
+  color: #5f6368;
+  border: 1px solid #dadce0;
+
+  &:hover {
+    background: #f8f9fa;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  &.primary {
+    background: #1a73e8;
+    color: #ffffff;
+    border: none;
+
+    &:hover {
+      background: #1765cc;
+      box-shadow: 0 1px 3px rgba(26, 115, 232, 0.3);
+    }
+  }
+
+  &.danger {
+    background: #ea4335;
+    color: #ffffff;
+    border: none;
+
+    &:hover {
+      background: #d33426;
+      box-shadow: 0 1px 3px rgba(234, 67, 53, 0.3);
+    }
+  }
+
+  &.import {
+    color: #1a73e8;
+    border-color: #1a73e8;
+
+    &:hover {
+      background: #e8f0fe;
+    }
+  }
+
+  &.filter {
+    &:hover {
+      background: #f1f3f4;
+    }
+  }
+}
+
+// Tools section (search + actions)
+.tools {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 12px 0;
+
+  > span {
+    display: flex;
     align-items: center;
-    margin-bottom: 1rem;
+    gap: 8px;
+    flex: 1;
+    max-width: 600px;
+    background: #f1f3f4;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: background 0.2s ease;
 
-    h2 {
-      font-size: 1.25rem;
-      font-weight: 600;
+    &:focus-within {
+      background: #e8eaed;
     }
 
-    .actions {
-      display: flex;
-      gap: 0.5rem;
-
-      .btn {
-        padding: 0.5rem 1rem;
-        border-radius: 8px;
-        border: 1px solid #ccc;
-        background: #f9f9f9;
-        cursor: pointer;
-
-        &.primary {
-          background: #2563eb;
-          color: white;
-          border: none;
-        }
-      }
+    lucide-icon {
+      color: #5f6368;
     }
   }
 
-  .tabs {
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 1rem;
+  .search-box {
+    border: none;
+    background: transparent;
+    outline: none;
+    flex: 1;
+    font-size: 14px;
+    color: #202124;
 
-    button {
-      background: none;
-      border: none;
-      padding: 0.5rem 1rem;
-      font-weight: 500;
-      cursor: pointer;
-      border-radius: 6px;
-
-      &.active {
-        background: #2563eb;
-        color: #fff;
-      }
+    &::placeholder {
+      color: #5f6368;
     }
   }
+}
 
-  .tools {
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
+// Loading and error states
+.loading, .error {
+  padding: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: #5f6368;
+}
 
-    .search-box {
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      padding: 0.5rem;
-      width: 200px;
-    }
+.error {
+  color: #ea4335;
+  background: #fce8e6;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
 
-    .filter {
-      background: #f9f9f9;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      padding: 0.5rem 1rem;
-      cursor: pointer;
-    }
-  }
+// Table wrapper
+.table-wrapper {
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.05);
+}
 
-  .table-wrapper {
-    overflow-x: auto;
+// Table
+table {
+  width: 100%;
+  border-collapse: collapse;
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
+  thead {
+    background: #f8f9fa;
+    border-bottom: 1px solid #e8eaed;
 
+    tr {
       th {
+        padding: 12px 16px;
         text-align: left;
-        font-size: 0.875rem;
-        color: #555;
-        padding: 0.75rem;
-        border-bottom: 1px solid #eee;
+        font-size: 12px;
+        font-weight: 500;
+        color: #5f6368;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
 
-        /* keep checkboxes aligned in header */
         &:first-child {
           width: 40px;
-          text-align: center;
         }
 
         &:last-child {
-          width: 50px;
-          text-align: right;
+          text-align: center;
+          cursor: pointer;
+
+          svg {
+            transition: all 0.2s ease;
+            color: #5f6368;
+          }
+
+          &:hover svg {
+            color: #1a73e8;
+            transform: rotate(90deg);
+          }
         }
+
+        input[type="checkbox"] {
+          cursor: pointer;
+        }
+      }
+    }
+  }
+
+  .refresh-icon {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+
+  &.loading svg {
+    animation: spin 1s linear infinite;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+  tbody {
+    tr {
+      border-bottom: 1px solid #e8eaed;
+      transition: all 0.15s ease;
+
+      &:hover {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+        position: relative;
+        z-index: 1;
+      }
+
+      &.selected {
+        background: #e8f0fe;
+
+        &:hover {
+          background: #e8f0fe;
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+        }
+      }
+
+      &:last-child {
+        border-bottom: none;
       }
 
       td {
-        padding: 0.75rem;
-        border-bottom: 1px solid #f3f3f3;
+        padding: 12px 16px;
+        font-size: 14px;
+        color: #202124;
         vertical-align: middle;
 
-        /* keep checkboxes aligned in rows */
         &:first-child {
-          text-align: center;
+          width: 40px;
         }
 
-        &:last-child {
-          text-align: right;
-        }
-
-        .member-info {
-          display: flex;
-          align-items: center;
-          gap: 0.75rem;
-
-          .avatar {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            object-fit: cover;
-          }
-
-          .role {
-            font-size: 0.75rem;
-            color: #888;
-          }
-        }
-
-        .email {
-          color: #555;
-          font-size: 0.85rem;
-        }
-
-        .badge {
-          display: inline-block;
-          padding: 0.25rem 0.5rem;
-          border-radius: 8px;
-          font-size: 0.75rem;
-          font-weight: 500;
-
-          &.available {
-            background: #dcfce7;
-            color: #166534;
-          }
-          &.unavailable {
-            background: #fee2e2;
-            color: #991b1b;
-          }
-          &.off {
-            background: #e5e7eb;
-            color: #374151;
-          }
-        }
-
-        .actions-menu {
-          text-align: right;
-
-          lucide-icon {
-            cursor: pointer;
-            color: #666;
-            transition: color 0.2s ease;
-
-            &:hover {
-              color: #2563eb;
-            }
-          }
-        }
-      }
-    }
-  }
-
-  .pagination {
-    margin-top: 1rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    .pages {
-      display: flex;
-      gap: 0.5rem;
-
-      .page {
-        border: 1px solid #ccc;
-        background: #fff;
-        padding: 0.4rem 0.75rem;
-        border-radius: 6px;
-        cursor: pointer;
-
-        &.active {
-          background: #2563eb;
-          color: #fff;
-        }
-
-        &:hover {
-          background: #f3f3f3;
+        input[type="checkbox"] {
+          cursor: pointer;
         }
       }
     }
   }
 }
 
+// Member info cell
+.member-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 
-.icon {
-  color: rgb(36, 34, 34);
+  .avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #e8eaed;
+  }
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    strong {
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .role {
+      font-size: 12px;
+      color: #5f6368;
+    }
+  }
+}
+
+/* Centered loading overlay */
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+/* Round spinner animation */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #ddd;
+  border-top-color: #007bff; /* blue accent */
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* Rotation keyframes */
+@keyframes spin {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+// Socials/Actions cell
+.socials-cell {
+  span {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px;
+    margin-right: 4px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      color: #5f6368;
+      transition: all 0.2s ease;
+    }
+
+    &:hover {
+      background: #f1f3f4;
+
+      svg {
+        color: #202124;
+      }
+    }
+
+    // Edit icon hover - blue color
+    &:first-child:hover {
+      background: #e8f0fe;
+
+      svg {
+        color: #1a73e8;
+      }
+    }
+
+    // Delete icon hover - red color
+    &:last-child:hover {
+      background: #fce8e6;
+
+      svg {
+        color: #ea4335;
+      }
+    }
+  }
+}
+
+.actions-menu {
+  text-align: center;
+  color: #5f6368;
+  cursor: pointer;
+
+  &:hover {
+    color: #202124;
+  }
+}
+
+// Pagination
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  margin-top: 16px;
+
+  span {
+    font-size: 13px;
+    color: #5f6368;
+  }
+
+  .pages {
+    display: flex;
+    gap: 4px;
+
+    .page {
+      min-width: 32px;
+      height: 32px;
+      padding: 0 8px;
+      border: 1px solid #dadce0;
+      background: #ffffff;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #5f6368;
+      cursor: pointer;
+      transition: all 0.15s ease;
+
+      &:hover {
+        background: #f8f9fa;
+        border-color: #5f6368;
+      }
+
+      &.active {
+        background: #1a73e8;
+        color: #ffffff;
+        border-color: #1a73e8;
+
+        &:hover {
+          background: #1765cc;
+        }
+      }
+    }
+  }
+}
+
+// Modal
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15), 0 4px 8px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  width: 90%;
+  max-height: 90vh;
+  overflow: auto;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+// Checkbox styling
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #1a73e8;
+}
+
+// Responsive design
+@media (max-width: 1024px) {
+  .teams-container {
+    padding: 16px;
+  }
+
+  .teams-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+
+    .actions {
+      width: 100%;
+      justify-content: flex-end;
+    }
+  }
+
+  .table-wrapper {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 900px;
+  }
+}
+
+@media (max-width: 768px) {
+  .pagination {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
 }

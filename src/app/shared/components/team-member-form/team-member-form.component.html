@@ -1,0 +1,60 @@
+<div class="form-container">
+      <h3>{{ member ? 'Edit Team Member' : 'New Team Member' }}</h3>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <!-- Name -->
+        <label>
+          Name
+          <input formControlName="name" placeholder="Full name" />
+        </label>
+        <div *ngIf="form.get('name')?.invalid && form.get('name')?.touched" class="error">
+          Name is required
+        </div>
+
+        <!-- Role -->
+        <label>
+          Role
+          <input formControlName="role" placeholder="Role" />
+        </label>
+        <div *ngIf="form.get('role')?.invalid && form.get('role')?.touched" class="error">
+          Role is required
+        </div>
+
+        <!-- Bio -->
+        <label>
+          Bio
+          <textarea formControlName="bio" rows="3" placeholder="Short bio"></textarea>
+        </label>
+
+        <!-- Profile Image -->
+        <label>
+          Profile Image URL
+          <input formControlName="profile_image" placeholder="https://example.com/photo.jpg" />
+        </label>
+
+        <!-- Social Media Links -->
+        <div formArrayName="social_media_links">
+          <h4>Social Media Links</h4>
+          <div *ngFor="let link of socialLinks.controls; let i = index" [formGroupName]="i" class="social-link-row">
+            <input formControlName="platform" placeholder="Platform (e.g., Instagram)" />
+            <input formControlName="url" placeholder="https://social.com/username" />
+
+            <button type="button" class="btn danger" (click)="removeSocialLink(i)">
+              <lucide-icon [img]="trash" [size]="18"></lucide-icon>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="btn" (click)="addSocialLink()">
+          <lucide-icon [img]="plus" [size]="18"></lucide-icon> Add Social Link
+        </button>
+
+        <!-- Actions -->
+        <div class="form-actions">
+    <button type="submit" class="btn primary" [disabled]="form.invalid">
+      {{ member ? 'Update' : 'Save' }}
+    </button>
+    <button type="button" class="btn" (click)="onCancel()">Cancel</button>
+  </div>
+      </form>
+    </div>

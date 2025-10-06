@@ -1,6 +1,6 @@
 // Represents a single social media link
 export interface SocialMediaLink {
-  id: number;
+  id?: number;
   platform: string;
   url: string;
 }
@@ -17,6 +17,14 @@ export interface TeamMember {
   'updated-at'?: string;
 }
 
+export interface TeamMemberRequest {
+  name: string;
+  role: string;
+  bio: string;
+  profile_image: string;
+  social_media_links: SocialMediaLink[];
+}
+
 // Represents the pagination/meta object
 export interface TeamMembersMeta {
   total: number;
@@ -26,7 +34,7 @@ export interface TeamMembersMeta {
 
 // Represents the API response
 export interface TeamMembersResponse {
-  status: string; // usually "success"
+  status: string; 
   data: TeamMember[];
   meta: TeamMembersMeta;
 }

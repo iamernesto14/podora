@@ -10,27 +10,24 @@ import {
   selectTeamMembersMeta,
 } from '../../../store/team-members/team-member.selector';
 import { CommonModule } from '@angular/common';
-import { map } from 'rxjs';
+import { map, take } from 'rxjs';
 import {
   CloudUpload,
   EllipsisVertical,
-  Facebook,
-  Github,
-  Instagram,
-  Linkedin,
   LucideAngularModule,
   Plus,
   Search,
   Trash2,
-  Twitter,
-  Youtube,
+  
 } from 'lucide-angular';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { TeamMember } from '../../../models/team-member.model';
+import { TeamMemberFormComponent } from "../../../shared/components/team-member-form/team-member-form.component";
 
 @Component({
   selector: 'app-admin-team',
   standalone: true,
-  imports: [CommonModule, LucideAngularModule],
+  imports: [CommonModule, LucideAngularModule, TeamMemberFormComponent],
   templateUrl: './admin-team.component.html',
   styleUrl: './admin-team.component.scss',
 })
@@ -44,6 +41,21 @@ export class AdminTeamComponent implements OnInit {
   allMembers = toSignal(this.store.select(selectAllTeamMembers), {
     initialValue: [],
   });
+
+  selectedMember = signal<TeamMember | null>(null);
+
+  selectMember(member: TeamMember) {
+    this.selectedMember.set(member);
+  }
+
+  onEdit(member: TeamMember) {
+    this.selectedMember.set(member);
+    this.showForm.set(true);
+  }
+
+  clearSelection() {
+    this.selectedMember.set(null);
+  }
 
   filteredMembers = computed(() => {
     const term = this.searchTerm().toLowerCase();
@@ -118,15 +130,6 @@ export class AdminTeamComponent implements OnInit {
   readonly search = Search;
   readonly trash = Trash2;
 
-  platformIcons: Record<string, any> = {
-    Instagram: Instagram,
-    Facebook: Facebook,
-    X: Twitter,
-    Github: Github,
-    LinkedIn: Linkedin,
-    YouTube: Youtube,
-  };
-
   ngOnInit(): void {
     this.store.dispatch(TeamMembersActions.loadTeamMembers({ page: 1 }));
   }
@@ -135,7 +138,24 @@ export class AdminTeamComponent implements OnInit {
     this.store.dispatch(TeamMembersActions.loadTeamMembers({ page }));
   }
 
-  getIconForPlatform(platform: string) {
-    return this.platformIcons[platform] || null;
+  showForm = signal(false);
+  handleFormSaved() {
+    this.showForm.set(false);
+    this.selectedMember.set(null);
+    this.refreshList();
+  }
+
+  openForm() {
+    this.showForm.set(true);
+  }
+
+  refreshList() {
+    this.meta$.pipe(take(1)).subscribe((meta) => {
+      if (meta) {
+        this.store.dispatch(
+          TeamMembersActions.loadTeamMembers({ page: meta.page })
+        );
+      }
+    });
   }
 }

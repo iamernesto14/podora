@@ -54,4 +54,48 @@ export class TeamMembersEffects {
       )
     )
   );
+
+  // ================== Create ==================
+  createTeamMember$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(TeamMembersActions.createTeamMember),
+      switchMap(({ member }) =>
+        this.teamMembersService.createTeamMember(member).pipe(
+          map((res) =>
+            TeamMembersActions.createTeamMemberSuccess({ member: res.data[0] })
+          ),
+          catchError((error) =>
+            of(
+              TeamMembersActions.createTeamMemberFailure({
+                error: error.message ?? 'Failed to create team member',
+              })
+            )
+          )
+        )
+      )
+    )
+  );
+
+  // ================== Update ==================
+  updateTeamMember$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(TeamMembersActions.updateTeamMember),
+      switchMap(({ id, member }) =>
+        this.teamMembersService.updateTeamMember(id, member).pipe(
+          map((updatedMember) =>
+            TeamMembersActions.updateTeamMemberSuccess({
+              member: updatedMember,
+            })
+          ),
+          catchError((error) =>
+            of(
+              TeamMembersActions.updateTeamMemberFailure({
+                error: error.message ?? 'Failed to update team member',
+              })
+            )
+          )
+        )
+      )
+    )
+  );
 }
