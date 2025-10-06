@@ -12,10 +12,10 @@ export class AuthService {
 
   constructor(private http: HttpClient) {}
 
-  register(userDate: RegisterRequest): Observable<RegisterResponse> {
+  register(userData: RegisterRequest): Observable<RegisterResponse> {
     return this.http.post<RegisterResponse>(
       `${this.baseUrl}/register`,
-      userDate
+      userData
     );
   }
 

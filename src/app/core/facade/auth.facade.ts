@@ -37,7 +37,7 @@ export class AuthFacade {
             'Registration failed';
 
           this.toast.error(firstError);
-          return of(null); // return a safe fallback
+          return of(null);
         }
 
         this.toast.error('Something went wrong. Please try again.');

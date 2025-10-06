@@ -77,5 +77,63 @@ export const teamMembersReducer = createReducer(
       loading: false,
       error,
     })
+  ),
+
+  // ================== Create ==================
+  on(
+    TeamMembersActions.createTeamMember,
+    (state): TeamMembersState => ({
+      ...state,
+      loading: true,
+      error: null,
+    })
+  ),
+
+  on(
+    TeamMembersActions.createTeamMemberSuccess,
+    (state, { member }): TeamMembersState => ({
+      ...state,
+      data: [member, ...state.data], // prepend new member
+      loading: false,
+      error: null,
+    })
+  ),
+
+  on(
+    TeamMembersActions.createTeamMemberFailure,
+    (state, { error }): TeamMembersState => ({
+      ...state,
+      loading: false,
+      error,
+    })
+  ),
+
+  // ================== Update ==================
+  on(
+    TeamMembersActions.updateTeamMember,
+    (state): TeamMembersState => ({
+      ...state,
+      loading: true,
+      error: null,
+    })
+  ),
+
+  on(
+    TeamMembersActions.updateTeamMemberSuccess,
+    (state, { member }): TeamMembersState => ({
+      ...state,
+      data: state.data.map((m) => (m.id === member.id ? member : m)),
+      loading: false,
+      error: null,
+    })
+  ),
+
+  on(
+    TeamMembersActions.updateTeamMemberFailure,
+    (state, { error }): TeamMembersState => ({
+      ...state,
+      loading: false,
+      error,
+    })
   )
 );
