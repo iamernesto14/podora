@@ -1,5 +1,11 @@
-// src/app/features/admin-team/admin-team.component.ts
-import { Component, signal, OnInit, inject, computed } from '@angular/core';
+import {
+  Component,
+  signal,
+  OnInit,
+  inject,
+  computed,
+  ViewChild,
+} from '@angular/core';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../../store/app.state';
 import { TeamMembersActions } from '../../../store/team-members/team-members.actions';
@@ -18,45 +24,66 @@ import {
   Plus,
   Search,
   Trash2,
-  
 } from 'lucide-angular';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { TeamMember } from '../../../models/team-member.model';
-import { TeamMemberFormComponent } from "../../../shared/components/team-member-form/team-member-form.component";
+import { TeamMemberFormComponent } from '../../../shared/components/team-member-form/team-member-form.component';
+import { ConfirmModalComponent } from '../../../shared/components/confirm-modal/confirm-modal.component';
 
 @Component({
   selector: 'app-admin-team',
   standalone: true,
-  imports: [CommonModule, LucideAngularModule, TeamMemberFormComponent],
+  imports: [
+    CommonModule,
+    LucideAngularModule,
+    TeamMemberFormComponent,
+    ConfirmModalComponent,
+  ],
   templateUrl: './admin-team.component.html',
   styleUrl: './admin-team.component.scss',
 })
 export class AdminTeamComponent implements OnInit {
   private store = inject(Store<AppState>);
 
+  // ---------------- Signals ----------------
   searchTerm = signal('');
   activeTab = signal<'all' | 'active' | 'inactive'>('all');
+  showForm = signal(false);
+  selectedMember = signal<TeamMember | null>(null);
+  selectedIds = signal<Set<number>>(new Set());
 
-  // signals
+  // ---------------- ViewChild ----------------
+  @ViewChild('confirmModal') confirmModal!: ConfirmModalComponent;
+  private memberToDelete: number | null = null;
+
+  // ---------------- Data Streams ----------------
   allMembers = toSignal(this.store.select(selectAllTeamMembers), {
     initialValue: [],
   });
 
-  selectedMember = signal<TeamMember | null>(null);
+  meta$ = this.store.select(selectTeamMembersMeta);
+  loading$ = this.store.select(selectTeamMembersLoading);
+  error$ = this.store.select(selectTeamMembersError);
 
-  selectMember(member: TeamMember) {
-    this.selectedMember.set(member);
+  pages$ = this.meta$.pipe(
+    map((meta) =>
+      meta ? Array.from({ length: meta.last_page }, (_, i) => i + 1) : []
+    )
+  );
+
+  // ---------------- Icons ----------------
+  readonly icon = EllipsisVertical;
+  readonly plus = Plus;
+  readonly upload = CloudUpload;
+  readonly search = Search;
+  readonly trash = Trash2;
+
+  // ---------------- Lifecycle ----------------
+  ngOnInit(): void {
+    this.store.dispatch(TeamMembersActions.loadTeamMembers({ page: 1 }));
   }
 
-  onEdit(member: TeamMember) {
-    this.selectedMember.set(member);
-    this.showForm.set(true);
-  }
-
-  clearSelection() {
-    this.selectedMember.set(null);
-  }
-
+  // ---------------- Filtering ----------------
   filteredMembers = computed(() => {
     const term = this.searchTerm().toLowerCase();
     const tab = this.activeTab();
@@ -79,9 +106,7 @@ export class AdminTeamComponent implements OnInit {
     return members;
   });
 
-  // selection state
-  selectedIds = signal<Set<number>>(new Set());
-
+  // ---------------- Selection ----------------
   isSelected = (id: number) => this.selectedIds().has(id);
 
   toggleSelect(id: number) {
@@ -102,51 +127,64 @@ export class AdminTeamComponent implements OnInit {
     }
   }
 
-  // 🔹 updated to dispatch delete action
-  deleteSelected() {
-    const ids = Array.from(this.selectedIds());
-    if (ids.length > 0) {
-      ids.forEach((id) => {
-        this.store.dispatch(TeamMembersActions.deleteTeamMember({ id }));
-      });
-      this.selectedIds.set(new Set());
-    }
+  // ---------------- CRUD ----------------
+  openForm() {
+    this.showForm.set(true);
   }
 
-  // pagination
-  meta$ = this.store.select(selectTeamMembersMeta);
-  pages$ = this.meta$.pipe(
-    map((meta) =>
-      meta ? Array.from({ length: meta.last_page }, (_, i) => i + 1) : []
-    )
-  );
-  loading$ = this.store.select(selectTeamMembersLoading);
-  error$ = this.store.select(selectTeamMembersError);
-
-  // icons
-  readonly icon = EllipsisVertical;
-  readonly plus = Plus;
-  readonly upload = CloudUpload;
-  readonly search = Search;
-  readonly trash = Trash2;
-
-  ngOnInit(): void {
-    this.store.dispatch(TeamMembersActions.loadTeamMembers({ page: 1 }));
+  onEdit(member: TeamMember) {
+    this.selectedMember.set(member);
+    this.showForm.set(true);
   }
 
-  changePage(page: number) {
-    this.store.dispatch(TeamMembersActions.loadTeamMembers({ page }));
-  }
-
-  showForm = signal(false);
   handleFormSaved() {
     this.showForm.set(false);
     this.selectedMember.set(null);
     this.refreshList();
   }
 
-  openForm() {
-    this.showForm.set(true);
+  clearSelection() {
+    this.selectedMember.set(null);
+  }
+
+  // ✅ Replace native confirm() with modal
+  onDelete(id: number) {
+    this.memberToDelete = id;
+    this.confirmModal.open(); // opens the reusable modal
+  }
+
+  confirmDelete() {
+    if (this.memberToDelete !== null) {
+      this.store.dispatch(
+        TeamMembersActions.deleteTeamMember({ id: this.memberToDelete })
+      );
+
+      // Remove deleted member from selection if selected
+      this.selectedIds.set(
+        new Set(
+          [...this.selectedIds()].filter((x) => x !== this.memberToDelete)
+        )
+      );
+
+      this.memberToDelete = null;
+
+      // refresh the list after a short delay
+      setTimeout(() => this.refreshList(), 500);
+    }
+  }
+
+  deleteSelected() {
+    const ids = Array.from(this.selectedIds());
+    if (ids.length > 0) {
+      ids.forEach((id) =>
+        this.store.dispatch(TeamMembersActions.deleteTeamMember({ id }))
+      );
+      this.selectedIds.set(new Set());
+    }
+  }
+
+  changePage(page: number) {
+    this.store.dispatch(TeamMembersActions.loadTeamMembers({ page }));
   }
 
   refreshList() {
