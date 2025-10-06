@@ -98,6 +98,7 @@
   align-items: center;
   margin-bottom: 16px;
   padding: 12px 0;
+  justify-content: space-between;
 
   > span {
     display: flex;
@@ -109,6 +110,11 @@
     padding: 8px 12px;
     border-radius: 8px;
     transition: background 0.2s ease;
+
+    &:last-child {
+      justify-content: flex-end;
+      background-color: transparent;
+    }
 
     &:focus-within {
       background: #e8eaed;
