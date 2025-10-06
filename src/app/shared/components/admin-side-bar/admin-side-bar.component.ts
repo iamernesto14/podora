@@ -1,9 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { Store } from '@ngrx/store';
-import * as AuthActions from '../../../store/auth/auth.actions'; // adjust path
-
+import * as AuthActions from '../../../store/auth/auth.actions';
+import { ConfirmModalComponent } from '../../../shared/components/confirm-modal/confirm-modal.component'; 
 import {
   LayoutDashboard,
   Compass,
@@ -19,18 +19,31 @@ import {
   Settings,
   Power,
   LucideAngularModule,
-  
 } from 'lucide-angular';
 
 @Component({
   selector: 'app-admin-side-bar',
   standalone: true,
-  imports: [CommonModule, RouterModule, LucideAngularModule],
+  imports: [
+    CommonModule,
+    RouterModule,
+    LucideAngularModule,
+    ConfirmModalComponent,
+  ],
   templateUrl: './admin-side-bar.component.html',
   styleUrl: './admin-side-bar.component.scss',
 })
 export class AdminSideBarComponent {
+  isCollapsed = false;
+
+  @ViewChild(ConfirmModalComponent)
+  confirmModal!: ConfirmModalComponent;
+
   constructor(private store: Store) {}
+
+  toggleSidebar() {
+    this.isCollapsed = !this.isCollapsed;
+  }
 
   menuItems = [
     { icon: LayoutDashboard, label: 'Dashboard', route: '/admin/dashboard' },
@@ -53,16 +66,19 @@ export class AdminSideBarComponent {
     { icon: Settings, label: 'Settings', route: '/settings' },
   ];
 
-  generalItems = [
-    { icon: Power, label: 'Logout', action: 'logout' },
-  ]
+  generalItems = [{ icon: Power, label: 'Logout', action: 'logout' }];
 
   onMenuClick(item: any) {
     console.log('Navigating to:', item.route);
   }
 
   onLogout() {
-    // Dispatch logout to NgRx
+    // ✅ Show confirmation modal before logout
+    this.confirmModal.open();
+  }
+
+  confirmLogout() {
+    // ✅ Dispatch actual logout if confirmed
     this.store.dispatch(AuthActions.logout());
   }
 }
