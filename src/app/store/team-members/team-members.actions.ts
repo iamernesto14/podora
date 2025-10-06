@@ -1,6 +1,9 @@
-// src/app/store/team-members/team-members.actions.ts
 import { createActionGroup, props } from '@ngrx/store';
-import { TeamMember, TeamMemberRequest, TeamMembersResponse } from '../../models/team-member.model';
+import {
+  TeamMember,
+  TeamMemberRequest,
+  TeamMembersResponse,
+} from '../../models/team-member.model';
 
 export const TeamMembersActions = createActionGroup({
   source: 'Team Members',
@@ -16,13 +19,21 @@ export const TeamMembersActions = createActionGroup({
     'Delete Team Member Failure': props<{ error: string }>(),
 
     // ================= Create ===================
+    // ✅ Added optional message
     'Create Team Member': props<{ member: TeamMemberRequest }>(),
-    'Create Team Member Success': props<{ member: TeamMember }>(),
+    'Create Team Member Success': props<{
+      member: TeamMember;
+      message?: string;
+    }>(),
     'Create Team Member Failure': props<{ error: string }>(),
 
     // ================== Update ==================
+    // ✅ Added optional message
     'Update Team Member': props<{ id: number; member: TeamMemberRequest }>(),
-    'Update Team Member Success': props<{ member: TeamMember }>(),
+    'Update Team Member Success': props<{
+      member: TeamMember;
+      message?: string;
+    }>(),
     'Update Team Member Failure': props<{ error: string }>(),
   },
 });

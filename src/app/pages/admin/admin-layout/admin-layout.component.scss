@@ -2,13 +2,13 @@
   display: flex;
   min-height: 100vh;
     background: linear-gradient(135deg, #f5e6f0 0%, #fce8f3 25%, #ffffff 60%, #f0f4f8 100%); // light background for main area
+    overflow: hidden;
 
-  app-admin-side-bar {
-    width: 240px; // fixed sidebar width
-    background: #fff;
-    border-right: 1px solid #e5e7eb;
-    flex-shrink: 0; // prevents sidebar from shrinking
-  }
+  // app-admin-side-bar {
+  //   width: 240px; // fixed sidebar width
+  //   border-right: 1px solid #e5e7eb;
+  //   flex-shrink: 0; // prevents sidebar from shrinking
+  // }
 
   .main-content {
     flex: 1; // take the rest of the space

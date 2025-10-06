@@ -29,6 +29,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { TeamMember } from '../../../models/team-member.model';
 import { TeamMemberFormComponent } from '../../../shared/components/team-member-form/team-member-form.component';
 import { ConfirmModalComponent } from '../../../shared/components/confirm-modal/confirm-modal.component';
+import { ToastService } from '../../../core/services/toast/toast.service';
 
 @Component({
   selector: 'app-admin-team',
@@ -44,6 +45,7 @@ import { ConfirmModalComponent } from '../../../shared/components/confirm-modal/
 })
 export class AdminTeamComponent implements OnInit {
   private store = inject(Store<AppState>);
+  private toast = inject(ToastService);
 
   // ---------------- Signals ----------------
   searchTerm = signal('');
@@ -54,7 +56,9 @@ export class AdminTeamComponent implements OnInit {
 
   // ---------------- ViewChild ----------------
   @ViewChild('confirmModal') confirmModal!: ConfirmModalComponent;
-  private memberToDelete: number | null = null;
+
+  // holds either a single ID or multiple IDs for deletion
+  private membersToDelete: number[] = [];
 
   // ---------------- Data Streams ----------------
   allMembers = toSignal(this.store.select(selectAllTeamMembers), {
@@ -111,11 +115,7 @@ export class AdminTeamComponent implements OnInit {
 
   toggleSelect(id: number) {
     const current = new Set(this.selectedIds());
-    if (current.has(id)) {
-      current.delete(id);
-    } else {
-      current.add(id);
-    }
+    current.has(id) ? current.delete(id) : current.add(id);
     this.selectedIds.set(current);
   }
 
@@ -147,39 +147,37 @@ export class AdminTeamComponent implements OnInit {
     this.selectedMember.set(null);
   }
 
-  // ✅ Replace native confirm() with modal
+  // ✅ Single Delete → open modal
   onDelete(id: number) {
-    this.memberToDelete = id;
-    this.confirmModal.open(); // opens the reusable modal
+    this.membersToDelete = [id];
+    this.confirmModal.open();
   }
 
-  confirmDelete() {
-    if (this.memberToDelete !== null) {
-      this.store.dispatch(
-        TeamMembersActions.deleteTeamMember({ id: this.memberToDelete })
-      );
+  // ✅ Bulk Delete → open modal
+  onBulkDelete() {
+    const ids = Array.from(this.selectedIds());
+    if (ids.length === 0) return;
+    this.membersToDelete = ids;
+    this.confirmModal.open();
+  }
 
-      // Remove deleted member from selection if selected
+  // ✅ Modal confirmation callback
+  confirmDelete() {
+    if (this.membersToDelete.length > 0) {
+      this.membersToDelete.forEach((id) =>
+        this.store.dispatch(TeamMembersActions.deleteTeamMember({ id }))
+      );
+      // Clear selected IDs that were deleted
       this.selectedIds.set(
         new Set(
-          [...this.selectedIds()].filter((x) => x !== this.memberToDelete)
+          [...this.selectedIds()].filter(
+            (x) => !this.membersToDelete.includes(x)
+          )
         )
       );
 
-      this.memberToDelete = null;
-
-      // refresh the list after a short delay
+      this.membersToDelete = [];
       setTimeout(() => this.refreshList(), 500);
-    }
-  }
-
-  deleteSelected() {
-    const ids = Array.from(this.selectedIds());
-    if (ids.length > 0) {
-      ids.forEach((id) =>
-        this.store.dispatch(TeamMembersActions.deleteTeamMember({ id }))
-      );
-      this.selectedIds.set(new Set());
     }
   }
 
