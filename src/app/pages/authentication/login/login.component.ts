@@ -46,7 +46,7 @@ export class LoginComponent {
     this.isLoading$ = this.store.select(selectLoading);
     this.error$ = this.store.select(selectError);
 
-    // ✅ Show success toast when status = 'authenticated'
+
     this.store
       .select(selectIsAuthenticated)
       .pipe(takeUntilDestroyed())
@@ -56,7 +56,6 @@ export class LoginComponent {
         }
       });
 
-    // ✅ Show error toast when error exists
     this.error$.pipe(takeUntilDestroyed()).subscribe((err) => {
       if (err) {
         this.toast.error(err);
@@ -76,7 +75,7 @@ export class LoginComponent {
 
   continueWithGoogle() {
     console.log('Continue with Google');
-    // Handle Google OAuth here
+
   }
 
   togglePasswordVisibility() {
