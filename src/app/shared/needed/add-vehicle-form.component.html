@@ -1,0 +1,104 @@
+<form
+  [formGroup]="addVehicleForm"
+  (ngSubmit)="onSubmit()"
+  class="flex flex-col gap-6 bg-white p-6 rounded-md shadow-sm"
+>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <app-select-field
+      label="Brand"
+      placeholder="Toyota"
+      [control]="getControl('brand')!"
+     [options]="(countries$ | async) ?? []"
+
+    />
+
+    <app-input-field
+      label="Model"
+      placeholder="Enter vehicle model"
+      [control]="getControl('model')!"
+    />
+    <app-select-field
+      label="Transmission"
+      placeholder="2025"
+      [control]="getControl('year')!"
+    />
+
+    <app-input-field
+      label="License Plate"
+      placeholder="ABC-123"
+      [control]="getControl('licensePlate')!"
+    />
+
+    <app-select-field
+      label="Category"
+      placeholder="Select Category"
+      [control]="getControl('category')!"
+    />
+
+    <app-select-field
+      label="Fuel Type"
+      placeholder="Select fuel type"
+      [control]="getControl('fuelType')!"
+      [options]="fuelTypeOptions()"
+    />
+    <app-input-field
+      label="Mileage"
+      placeholder="Enter mileage"
+      [control]="getControl('mileage')!"
+      type="number"
+    />
+    <app-input-field
+      label="Daily Rate"
+      placeholder="Enter daily rate"
+      [control]="getControl('dailyRate')!"
+      type="number"
+    />
+
+    <app-select-field
+      label="Color"
+      placeholder="Red"
+      [control]="getControl('color')!"
+    />
+
+    <app-select-field
+      label="Transmission"
+      placeholder="Select transmission type"
+      [control]="getControl('transmission')!"
+      [options]="transmissionOptions()"
+    />
+
+    <app-select-field
+      label="Location"
+      placeholder="Select location"
+      [control]="getControl('location')!"
+    />
+    <app-select-field
+      label="Status"
+      placeholder="Available"
+      [control]="getControl('status')!"
+    />
+  </div>
+
+  <hr class="var(--color-gray-stroke-weak)" />
+
+  <div class="flex flex-col gap-6">
+    <app-upload-box
+      [formControl]="getControl('vehicleImages')!"
+      label="Vehicle Images"
+      uploadText="Search"
+      [allowedTypes]="['image/png', 'image/jpeg', 'image/jpg']"
+      [multiple]="true"
+      [boxPadding]="'py-24'"
+    />
+
+    <app-feature-input
+      label="Features"
+      [formControl]="getControl('features')!"
+    ></app-feature-input>
+  </div>
+
+  <div class="flex justify-end gap-6">
+    <app-primary-button label="Discard" variant="tertiary" type="submit" />
+    <app-primary-button label="Save" type="submit" />
+  </div>
+</form>

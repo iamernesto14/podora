@@ -17,7 +17,8 @@ import { toastReducer } from './store/toast/toast.reducer';
 import { teamMembersReducer } from './store/team-members/team-members.reducer';
 import { TeamMembersEffects } from './store/team-members/team-members.effects';
 import { AuthInterceptor } from './core/interceptors/auth.interceptor';
-
+import { ConfessionEffects } from './store/confession/confession.effects';
+import { confessionReducer } from './store/confession/confession.reducer';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -29,7 +30,7 @@ export const appConfig: ApplicationConfig = {
           const interceptor = new AuthInterceptor(inject(Store));
           const handler = { handle: next };
           return interceptor.intercept(req, handler);
-        }
+        },
       ])
     ),
     provideStore(
@@ -37,11 +38,11 @@ export const appConfig: ApplicationConfig = {
         auth: authReducer,
         toast: toastReducer,
         teamMembers: teamMembersReducer,
+        confession: confessionReducer,
       },
       { metaReducers }
     ),
-    provideEffects([AuthEffects, TeamMembersEffects]),
+    provideEffects([AuthEffects, TeamMembersEffects, ConfessionEffects]),
     provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }),
-    
   ],
 };
